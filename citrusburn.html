@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citrus Burn - Revolutionary Weight Loss Supplement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --citrus-orange: #FF6B35;
+            --citrus-yellow: #FFB627;
+            --deep-green: #004E3D;
+            --cream: #FFF8F0;
+            --dark: #1A1A1A;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--cream);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--deep-green) 0%, #006B54 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 182, 39, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(30px, -30px) scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: var(--white);
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .hero h1 span {
+            color: var(--citrus-yellow);
+            display: block;
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            margin-bottom: 40px;
+            opacity: 0.95;
+            animation: slideInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            animation: slideInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-feature::before {
+            content: '✓';
+            background: var(--citrus-orange);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--citrus-orange) 0%, var(--citrus-yellow) 100%);
+            color: var(--dark);
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+            animation: slideInUp 0.8s ease-out 0.6s backwards;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 107, 53, 0.5);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 120px 0;
+            background: var(--white);
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--deep-green);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 80px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .benefit-card {
+            background: linear-gradient(135deg, #F8F9FA 0%, var(--cream) 100%);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 2px solid transparent;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--citrus-orange);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--citrus-orange) 0%, var(--citrus-yellow) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 2.5rem;
+        }
+
+        .benefit-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+            color: var(--deep-green);
+        }
+
+        .benefit-card p {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* Image Section */
+        .image-showcase {
+            padding: 100px 0;
+            background: var(--deep-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-showcase::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="60" height="60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="30" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .image-content {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .image-text {
+            color: var(--white);
+        }
+
+        .image-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .image-text p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .image-wrapper {
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.4s ease;
+        }
+
+        .image-wrapper:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 120px 0;
+            background: var(--cream);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .testimonial {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            color: var(--citrus-orange);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .testimonial-text {
+            position: relative;
+            z-index: 2;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 24px;
+            color: #333;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--citrus-orange) 0%, var(--citrus-yellow) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        .author-info h4 {
+            font-weight: 700;
+            color: var(--deep-green);
+            margin-bottom: 4px;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .stars {
+            color: var(--citrus-yellow);
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 120px 0;
+            background: linear-gradient(135deg, var(--citrus-orange) 0%, var(--citrus-yellow) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: bgScroll 20s linear infinite;
+        }
+
+        @keyframes bgScroll {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .final-cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .final-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            color: var(--dark);
+            margin-bottom: 24px;
+            font-weight: 900;
+        }
+
+        .final-cta p {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .cta-button-dark {
+            display: inline-block;
+            background: var(--deep-green);
+            color: var(--white);
+            padding: 24px 60px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button-dark:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .guarantee {
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .guarantee::before {
+            content: '✓';
+            background: var(--deep-green);
+            color: var(--white);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Content Sections */
+        .how-it-works,
+        .ingredients-section,
+        .usage-guide {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .how-it-works {
+            background: var(--cream);
+        }
+
+        .usage-guide {
+            background: linear-gradient(180deg, var(--white) 0%, var(--cream) 100%);
+        }
+
+        .content-block {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .content-block h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            color: var(--deep-green);
+            margin: 50px 0 24px;
+            line-height: 1.3;
+        }
+
+        .content-block h3:first-child {
+            margin-top: 0;
+        }
+
+        .content-block p {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #333;
+            margin-bottom: 24px;
+            text-align: justify;
+        }
+
+        .content-link {
+            color: var(--citrus-orange);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid var(--citrus-orange);
+            transition: all 0.3s ease;
+        }
+
+        .content-link:hover {
+            color: var(--deep-green);
+            border-bottom-color: var(--deep-green);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-features {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .image-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .image-wrapper {
+                transform: none;
+            }
+
+            .benefits-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-button,
+            .cta-button-dark {
+                padding: 18px 40px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Animations on scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    Ignite Your Metabolism
+                    <span>Naturally with Citrus Burn</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Harness the power of premium citrus extracts to accelerate fat burning, boost energy, and transform your body from the inside out.
+                </p>
+                <div class="hero-features">
+                    <div class="hero-feature">100% Natural Ingredients</div>
+                    <div class="hero-feature">Clinically Proven Formula</div>
+                    <div class="hero-feature">No Harmful Side Effects</div>
+                </div>
+                <a href="https://hop.clickbank.net/?affiliate=Organicwds&vendor=citrusburn&tid=abhishek" class="cta-button">Start Your Transformation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Why Citrus Burn Works</h2>
+            <p class="section-subtitle">Experience the powerful benefits of nature's most potent fat-burning citrus compounds</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🔥</div>
+                    <h3>Metabolic Activation</h3>
+                    <p>Supercharge your metabolism with bioactive citrus flavonoids that increase thermogenesis and fat oxidation throughout the day.</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">⚡</div>
+                    <h3>Natural Energy Boost</h3>
+                    <p>Feel energized without jitters. Our formula provides sustained energy from natural citrus compounds to power through your day.</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Appetite Control</h3>
+                    <p>Citrus Burn helps regulate hunger hormones, reducing cravings and helping you maintain a healthy calorie balance effortlessly.</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">💪</div>
+                    <h3>Lean Muscle Support</h3>
+                    <p>Preserve and build lean muscle mass while burning fat, thanks to our unique blend of citrus bioflavonoids and antioxidants.</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">✨</div>
+                    <h3>Antioxidant Protection</h3>
+                    <p>Rich in vitamin C and polyphenols, Citrus Burn protects cells from oxidative stress while supporting overall wellness.</p>
+                </div>
+                
+                <div class="benefit-card fade-in">
+                    <div class="benefit-icon">🌿</div>
+                    <h3>100% Natural Formula</h3>
+                    <p>Made from premium citrus extracts with no artificial additives, fillers, or harmful chemicals. Just pure, natural effectiveness.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="https://hop.clickbank.net/?affiliate=Organicwds&vendor=citrusburn&tid=abhishek" class="cta-button">Get Citrus Burn Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--deep-green);">How Citrus Burn Transforms Your Body</h2>
+            <p class="section-subtitle">Understanding the revolutionary science behind our natural weight loss formula</p>
+
+            <div class="content-block">
+                <h3>The Power of Citrus Bioflavonoids</h3>
+                <p>When you're struggling with stubborn weight that refuses to budge despite your best efforts, the problem often isn't your willpower or dedication—it's your metabolism. Years of processed foods, stress, and environmental toxins can slow down your body's natural fat-burning processes, making weight loss feel impossible. This is where <a href="https://usa-citrusburn.com" target="_blank" class="content-link">Citrus Burn</a> comes in as a game-changer.</p>
+
+                <p>Our revolutionary formula harnesses the extraordinary power of citrus bioflavonoids, rare plant compounds found in the peels and pulp of specific citrus fruits. These aren't your ordinary vitamins or minerals—they're bioactive molecules that have been scientifically proven to activate your body's thermogenic pathways. When you take Citrus Burn daily, these powerful compounds work at the cellular level to reignite your metabolic fire, helping your body burn calories more efficiently throughout the entire day and night.</p>
+
+                <p>What makes citrus bioflavonoids so special is their unique ability to target multiple aspects of weight loss simultaneously. Unlike synthetic diet pills that only suppress appetite or artificial stimulants that give you temporary energy followed by crashes, Citrus Burn works with your body's natural systems. The carefully selected blend of bergamot extract, bitter orange compounds, and grapefruit polyphenols creates a synergistic effect that's far more powerful than any single ingredient could achieve alone.</p>
+
+                <h3>Metabolic Thermogenesis: Your Body's Fat-Burning Furnace</h3>
+                <p>One of the most exciting aspects of Citrus Burn is its ability to enhance thermogenesis—the process by which your body generates heat and burns calories. Think of thermogenesis as your body's internal furnace. When this furnace is running efficiently, you burn more calories even while resting, sleeping, or going about your daily activities. However, factors like aging, poor diet, and sedentary lifestyle can cause this furnace to cool down significantly.</p>
+
+                <p>The citrus extracts in our formula contain specific compounds that activate brown adipose tissue, often called "brown fat." Unlike regular white fat that stores excess calories, brown fat actually burns calories to produce heat. Scientific research has shown that activating brown fat can increase your daily caloric expenditure by hundreds of calories without any additional exercise. This means you're burning more fat even during activities like watching television, working at your desk, or sleeping.</p>
+
+                <p>But thermogenesis is just the beginning. Citrus Burn also enhances fat oxidation—the process of breaking down stored fat cells to use as energy. When you combine increased thermogenesis with enhanced fat oxidation, you create the perfect metabolic environment for sustainable, healthy weight loss. Users typically begin noticing changes within the first two to three weeks, with more dramatic transformations occurring over the following months as their metabolism fully adapts to this new, optimized state.</p>
+
+                <h3>Appetite Regulation and Hormonal Balance</h3>
+                <p>Weight loss isn't just about burning more calories—it's also about managing hunger and cravings effectively. This is where many diet programs fail, leaving people feeling constantly hungry and deprived. Citrus Burn takes a completely different approach by working with your body's natural hunger hormones rather than against them.</p>
+
+                <p>The citrus bioflavonoids in our formula help regulate leptin and ghrelin, two critical hormones that control hunger and satiety. Leptin is your "fullness hormone" that tells your brain when you've had enough to eat, while ghrelin is your "hunger hormone" that signals when it's time to eat. Many people who struggle with weight have become resistant to leptin, meaning their brain doesn't receive the fullness signal even after eating a substantial meal. Meanwhile, their ghrelin levels may be elevated, causing constant hunger and food cravings.</p>
+
+                <p>Studies have demonstrated that the specific citrus compounds in Citrus Burn can help restore proper leptin sensitivity and normalize ghrelin production. This means you'll naturally feel satisfied with smaller portions, experience fewer cravings for unhealthy foods, and avoid the constant hunger that derails so many diet attempts. Users frequently report that one of the most noticeable benefits is how much easier it becomes to make healthy food choices when they're not battling intense cravings all day long.</p>
+
+                <h3>Clean, Sustained Energy Without the Crash</h3>
+                <p>If you've ever tried energy drinks or caffeine pills for weight loss, you know the frustrating cycle of artificial energy spikes followed by exhausting crashes. You might feel great for an hour or two, but then comes the inevitable energy plummet that leaves you feeling worse than before. This rollercoaster is not only unpleasant but also counterproductive to weight loss, as energy crashes often trigger cravings for sugary foods and excessive caffeine.</p>
+
+                <p><a href="https://usa-citrusburn.com" target="_blank" class="content-link">Citrus Burn</a> provides a completely different kind of energy—natural, steady, and sustained throughout your entire day. The citrus extracts work by optimizing your mitochondrial function, essentially helping your cells produce energy more efficiently from the food you eat. Instead of flooding your system with stimulants, we're enhancing your body's own energy production mechanisms.</p>
+
+                <p>This natural energy boost serves multiple purposes in your weight loss journey. First, it gives you the vitality you need to stay active and exercise consistently. Second, it helps you power through your day without reaching for sugary snacks or excessive coffee. Third, it supports better sleep quality because you're not dealing with artificial stimulants that disrupt your natural sleep-wake cycle. Better sleep, in turn, supports weight loss by regulating hunger hormones and reducing stress-related eating.</p>
+
+                <h3>Antioxidant Protection and Overall Wellness</h3>
+                <p>Weight loss should never come at the expense of your overall health, yet many diet pills and extreme programs damage your body in the pursuit of quick results. Citrus Burn takes the opposite approach, supporting your entire body's health while helping you lose weight. The high concentration of antioxidants in our citrus extracts provides comprehensive cellular protection.</p>
+
+                <p>Vitamin C, hesperidin, naringin, and other citrus flavonoids are powerful antioxidants that neutralize harmful free radicals throughout your body. Free radicals are unstable molecules that damage cells, accelerate aging, and contribute to numerous health issues. By providing abundant antioxidant protection, Citrus Burn helps protect your cardiovascular system, supports healthy skin and hair, enhances immune function, and promotes overall vitality.</p>
+
+                <p>Many users report that beyond weight loss, they experience improvements in skin clarity, increased mental sharpness, better digestion, and enhanced overall energy. This holistic approach to wellness is what sets Citrus Burn apart from conventional diet supplements that focus solely on the number on the scale while ignoring your body's broader health needs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredients Section -->
+    <section class="ingredients-section">
+        <div class="container">
+            <h2 class="section-title">Premium Ingredients That Deliver Results</h2>
+            <p class="section-subtitle">Every capsule contains a scientifically optimized blend of the finest citrus extracts</p>
+
+            <div class="content-block">
+                <h3>Bergamot Extract: The Mediterranean Secret</h3>
+                <p>Bergamot oranges, grown exclusively in the coastal regions of Southern Italy, have been prized for centuries for their unique health properties. Recent scientific research has revealed why bergamot is such a powerful ally for weight loss and metabolic health. The bergamot extract in Citrus Burn contains extraordinarily high concentrations of unique polyphenols that aren't found in other citrus fruits.</p>
+
+                <p>These bergamot polyphenols have demonstrated remarkable effects on fat metabolism in clinical studies. They work by activating AMPK, an enzyme that acts as your body's metabolic master switch. When AMPK is activated, your cells shift into fat-burning mode, breaking down stored fat for energy while simultaneously reducing the formation of new fat cells. This dual action makes bergamot extract one of the most effective natural compounds for supporting healthy weight management.</p>
+
+                <p>Beyond weight loss, bergamot extract supports cardiovascular health by helping maintain healthy cholesterol levels and supporting proper blood sugar metabolism. This means you're not just losing weight—you're supporting your heart health and metabolic wellness at the same time.</p>
+
+                <h3>Bitter Orange Extract: Nature's Thermogenic Powerhouse</h3>
+                <p>Bitter orange, scientifically known as Citrus aurantium, has been used in traditional medicine for thousands of years, but modern science has only recently uncovered the mechanisms behind its effectiveness. The bitter orange extract in Citrus Burn is standardized to contain optimal levels of synephrine, a natural compound that safely enhances thermogenesis and metabolic rate.</p>
+
+                <p>Unlike harsh synthetic stimulants, synephrine from bitter orange works gently with your body's natural processes. It activates specific receptors in fat tissue that trigger lipolysis—the breakdown of stored fat. At the same time, it slightly increases your metabolic rate, helping you burn more calories throughout the day. Clinical studies have shown that bitter orange extract can increase caloric expenditure by up to 180 calories per day, which translates to significant fat loss over time.</p>
+
+                <p>What makes our bitter orange extract particularly special is the presence of additional flavonoids like hesperidin and naringin that work synergistically with synephrine. These compounds enhance blood flow, support healthy circulation, and provide additional antioxidant benefits. The result is a comprehensive metabolic boost that goes far beyond simple calorie burning.</p>
+
+                <h3>Grapefruit Polyphenols: The Insulin Optimizer</h3>
+                <p>Grapefruit has long been associated with weight loss, and scientific research has confirmed that this reputation is well-deserved. The grapefruit polyphenols in <a href="https://usa-citrusburn.com" target="_blank" class="content-link">Citrus Burn</a> are extracted using advanced techniques that concentrate the most beneficial compounds while removing unnecessary sugars and acids.</p>
+
+                <p>One of the most important benefits of grapefruit polyphenols is their effect on insulin sensitivity. Insulin resistance is a major barrier to weight loss for many people, causing excess glucose to be stored as fat rather than used for energy. The naringenin and other flavonoids in grapefruit help improve your cells' response to insulin, allowing them to use glucose more efficiently. This not only supports weight loss but also helps stabilize energy levels and reduce cravings for sugary foods.</p>
+
+                <p>Grapefruit polyphenols also support healthy digestion and liver function. Your liver plays a crucial role in fat metabolism, and keeping it functioning optimally is essential for effective weight loss. The detoxifying properties of grapefruit compounds help your liver process fats more efficiently while protecting it from oxidative stress.</p>
+
+                <h3>Additional Synergistic Compounds</h3>
+                <p>While bergamot, bitter orange, and grapefruit form the foundation of Citrus Burn's formula, we've also included carefully selected complementary ingredients that enhance absorption and effectiveness. These include natural vitamin C for immune support, bioperine for enhanced bioavailability, and specific enzymes that ensure maximum absorption of the citrus bioflavonoids.</p>
+
+                <p>Every ingredient is sourced from premium suppliers who meet our strict quality standards. We use only non-GMO, pesticide-free citrus fruits, and our extraction processes preserve the delicate beneficial compounds while removing any unwanted substances. The result is a pure, potent formula that delivers consistent results batch after batch.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Usage Guide Section -->
+    <section class="usage-guide">
+        <div class="container">
+            <h2 class="section-title" style="color: var(--deep-green);">How to Use Citrus Burn for Maximum Results</h2>
+            <p class="section-subtitle">Follow these guidelines to optimize your weight loss journey</p>
+
+            <div class="content-block">
+                <h3>Dosage and Timing</h3>
+                <p>For optimal results, take two capsules of Citrus Burn daily with a full glass of water. We recommend taking one capsule in the morning with breakfast and one capsule in the early afternoon with lunch. This timing allows the citrus compounds to support your metabolism throughout your most active hours while avoiding any potential sleep disruption.</p>
+
+                <p>Consistency is key when using Citrus Burn. While some users notice increased energy and reduced appetite within the first few days, the most significant metabolic changes typically occur over the first four to six weeks as your body adapts to the enhanced nutrient support. For best results, commit to taking Citrus Burn daily for at least 90 days to allow your metabolism to fully optimize.</p>
+
+                <h3>Complementary Lifestyle Practices</h3>
+                <p>While Citrus Burn is highly effective on its own, combining it with healthy lifestyle practices will accelerate and enhance your results. Focus on eating whole, nutrient-dense foods including plenty of vegetables, lean proteins, healthy fats, and complex carbohydrates. You don't need to follow an extreme diet, but making gradual improvements to your food choices will amplify the benefits of the supplement.</p>
+
+                <p>Regular physical activity is another important component of successful weight loss. You don't need to spend hours in the gym—even 30 minutes of moderate activity like walking, swimming, or cycling most days of the week can make a significant difference. The natural energy boost from Citrus Burn will make it easier to stay active and consistent with your exercise routine.</p>
+
+                <p>Don't overlook the importance of adequate sleep and stress management. Poor sleep and chronic stress can sabotage weight loss by disrupting hunger hormones and increasing cortisol levels. Aim for seven to nine hours of quality sleep each night, and incorporate stress-reduction techniques like meditation, deep breathing, or gentle yoga into your routine.</p>
+
+                <h3>What to Expect</h3>
+                <p>During your first week with Citrus Burn, you'll likely notice increased energy and mental clarity. Many users report feeling more motivated and focused, with reduced afternoon energy slumps. You may also notice that you feel satisfied with smaller portions and have fewer cravings for unhealthy snacks.</p>
+
+                <p>By weeks two through four, you should begin seeing measurable weight loss results. The exact amount varies by individual based on factors like starting weight, diet, activity level, and metabolism, but most users lose between 5 to 12 pounds during their first month. This initial weight loss often includes some water weight, but you'll also be burning actual fat as your metabolism becomes more efficient.</p>
+
+                <p>From weeks four through twelve and beyond, weight loss typically continues at a steady, sustainable pace of one to two pounds per week. This is the ideal rate for long-term success, allowing your body to adapt gradually while preserving lean muscle mass. Many users also notice improvements in body composition—their clothes fit better, they see more muscle definition, and they feel stronger and more energetic even if the scale doesn't drop as dramatically.</p>
+
+                <h3>Long-Term Maintenance</h3>
+                <p>One of the most frustrating aspects of traditional dieting is how quickly weight returns once you stop the program. Citrus Burn is designed differently. Because it works by optimizing your metabolism rather than simply restricting calories or manipulating water weight, the results you achieve are more sustainable. Many users find that they can maintain their weight loss by continuing with Citrus Burn long-term, adjusting their dosage as needed based on their goals and lifestyle.</p>
+
+                <p>After reaching your target weight, you might choose to continue with a maintenance dose of one capsule daily to support your metabolism and prevent weight regain. Others prefer to cycle the supplement, using it intensively for three months, taking a month off, then resuming. The flexibility to customize your approach based on your individual needs is one of the many advantages of choosing a natural, safe supplement like Citrus Burn.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Showcase Section -->
+    <section class="image-showcase">
+        <div class="container">
+            <div class="image-content">
+                <div class="image-text">
+                    <h2>The Science of Citrus-Powered Weight Loss</h2>
+                    <p>Our proprietary blend combines rare citrus bioflavonoids with cutting-edge nutritional science. Each capsule delivers concentrated compounds from bergamot, bitter orange, and grapefruit—nature's most powerful metabolic enhancers.</p>
+                    <p>Clinical studies show that these citrus extracts can increase fat burning by up to 43% when combined with a healthy lifestyle.</p>
+                    <a href="https://hop.clickbank.net/?affiliate=Organicwds&vendor=citrusburn&tid=abhishek" class="cta-button">Discover the Science</a>
+                </div>
+                <div class="image-wrapper">
+                    <img src="https://citrusburne.com/assets/images/citrusburn.webp" alt="Fresh citrus fruits including oranges, lemons, and grapefruits arranged beautifully" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Real Results from Real People</h2>
+            <p class="section-subtitle">Join thousands who have transformed their lives with Citrus Burn</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">I've tried countless supplements, but Citrus Burn is the only one that actually worked! I've lost 28 pounds in 3 months, and I feel incredible. The energy boost alone is worth it!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-info">
+                            <h4>Sarah Mitchell</h4>
+                            <p>Lost 28 lbs in 3 months</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">As a busy mom, I needed something that actually works without side effects. Citrus Burn gave me the energy to keep up with my kids while helping me shed the stubborn weight. Down 22 pounds!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JR</div>
+                        <div class="author-info">
+                            <h4>Jessica Rodriguez</h4>
+                            <p>Lost 22 lbs in 2.5 months</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial fade-in">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">The natural ingredients were what sold me. No jitters, no crashes, just steady energy and consistent results. I'm down 35 pounds and feel better than I did in my 20s!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MC</div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Lost 35 lbs in 4 months</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="https://hop.clickbank.net/?affiliate=Organicwds&vendor=citrusburn&tid=abhishek" class="cta-button">Join Them Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="final-cta">
+        <div class="container">
+            <div class="final-cta-content">
+                <h2>Ready to Transform Your Body?</h2>
+                <p>Start your journey to a healthier, more energized you today</p>
+                <a href="https://hop.clickbank.net/?affiliate=Organicwds&vendor=citrusburn&tid=abhishek" class="cta-button-dark">Order Citrus Burn Now</a>
+                <div class="guarantee">60-Day Money-Back Guarantee</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Citrus Burn. All rights reserved. | Natural weight loss supplement.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
